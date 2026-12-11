@@ -116,7 +116,7 @@ private DefaultTableModel modeloAtendidos;
     }
     
 void initTabla1() {
-        String[] columnas = {"Turno", "Cliente", "Gestion", "Segmento", "Prioridad", "Monto"};
+        String[] columnas = {"Turno", "Cliente", "Gestión", "Segmento", "Prioridad", "Monto"};
         this.modeloEspera = new DefaultTableModel(null, columnas) {
             @Override
             public boolean isCellEditable(int row, int column) {
@@ -127,7 +127,7 @@ void initTabla1() {
     }
 
     void initTabla2() {
-        String[] columnas = {"Turno", "Cliente", "Gestion", "Comision cobrada"};
+        String[] columnas = {"Turno", "Cliente", "Gestión", "Comisión cobrada"};
         this.modeloAtendidos = new DefaultTableModel(null, columnas) {
             @Override
             public boolean isCellEditable(int row, int column) {
