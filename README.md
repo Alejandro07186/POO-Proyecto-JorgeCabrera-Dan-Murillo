@@ -4,7 +4,7 @@ Sistema de escritorio desarrollado en Java (Swing) aplicando Programación Orien
 
 ## Integrantes
 - **Jorge Alejandro Cabrera Aguirre** (`20252001151`) — Arquitectura del modelo POO, creación de los Paquetes: Modelo y Servicio, lógica de negocio, cola de prioridades y control de versiones.
-- **Dan Murillo** — Creación del Proyecto en NeatBeans, Paquete Vistas, Diseño y desarrollo de interfaces gráficas (Java Swing).
+- **Dan Murillo** — Creación del Proyecto en NetBeans, Paquete Vistas, Diseño y desarrollo de interfaces gráficas (Java Swing).
 
 ## Arquitectura del Proyecto
 - **`Modelo`**: Jerarquía de clases con herencia, abstracción y polimorfismo (`TicketAtencion`, `TicketCaja`, `TicketCreditos`, `TicketPlataforma`).
