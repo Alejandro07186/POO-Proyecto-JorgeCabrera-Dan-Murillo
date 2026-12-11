@@ -4,12 +4,15 @@
  */
 package Vistas;
 
+import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author GF63
  */
 public class Dobletabla extends javax.swing.JFrame {
-    
+   private DefaultTableModel modeloEspera;
+private DefaultTableModel modeloAtendidos;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Dobletabla.class.getName());
 
     /**
@@ -17,6 +20,8 @@ public class Dobletabla extends javax.swing.JFrame {
      */
     public Dobletabla() {
         initComponents();
+         initTabla1();
+         initTabla2();
     }
 
     /**
@@ -31,13 +36,11 @@ public class Dobletabla extends javax.swing.JFrame {
         jTabbedPane1 = new javax.swing.JTabbedPane();
         jTabbedPane2 = new javax.swing.JTabbedPane();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        Tabla1 = new javax.swing.JTable();
         jScrollPane2 = new javax.swing.JScrollPane();
-        jTable2 = new javax.swing.JTable();
+        Tabla2 = new javax.swing.JTable();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        Tabla1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null},
                 {null, null, null, null, null},
@@ -46,12 +49,12 @@ public class Dobletabla extends javax.swing.JFrame {
                 {null, null, null, null, null}
             },
             new String [] {
-                "Turno", "Cliente", "Gestion", "Segmento", "Preoridad"
+                "Turno", "Cliente", "Gestión", "Segmento", "Prioridad"
             }
         ));
-        jScrollPane1.setViewportView(jTable1);
+        jScrollPane1.setViewportView(Tabla1);
 
-        jTable2.setModel(new javax.swing.table.DefaultTableModel(
+        Tabla2.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -59,10 +62,10 @@ public class Dobletabla extends javax.swing.JFrame {
                 {null, null, null, null}
             },
             new String [] {
-                "Turno", "Cliente", "Gestion", "Comicion cobrada"
+                "Turno", "Cliente", "Gestión", "Comisión cobrada"
             }
         ));
-        jScrollPane2.setViewportView(jTable2);
+        jScrollPane2.setViewportView(Tabla2);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -78,10 +81,10 @@ public class Dobletabla extends javax.swing.JFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(27, 27, 27)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(166, Short.MAX_VALUE))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 239, Short.MAX_VALUE)
+                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
+                .addContainerGap(42, Short.MAX_VALUE))
         );
 
         pack();
@@ -111,13 +114,60 @@ public class Dobletabla extends javax.swing.JFrame {
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> new Dobletabla().setVisible(true));
     }
+    
+void initTabla1() {
+        String[] columnas = {"Turno", "Cliente", "Gestion", "Segmento", "Prioridad", "Monto"};
+        this.modeloEspera = new DefaultTableModel(null, columnas) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+        this.Tabla1.setModel(this.modeloEspera);
+    }
+
+    void initTabla2() {
+        String[] columnas = {"Turno", "Cliente", "Gestion", "Comision cobrada"};
+        this.modeloAtendidos = new DefaultTableModel(null, columnas) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+        this.Tabla2.setModel(this.modeloAtendidos);
+    }
+
+    public void agregarFilaEspera(Modelo.TicketAtencion t) {
+        if (t == null) {
+            return;
+        }
+        modeloEspera.addRow(new Object[]{
+            t.getNumeroTurno(),
+            t.getNombreCliente(),
+            t.getTipoGestion(),
+            t.getSegmento(),
+            t.obtenerNivelPrioridad(),
+            String.format("L %.2f", t.getMontoOperacion())
+        });
+    }
+    public void agregarFilaAtendido(Modelo.TicketAtencion t, double comision) {
+        if (t == null) {
+            return;
+        }
+        modeloAtendidos.addRow(new Object[]{
+            t.getNumeroTurno(),
+            t.getNombreCliente(),
+            t.getTipoGestion(),
+            String.format("L %.2f", comision)
+        });
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JTable Tabla1;
+    private javax.swing.JTable Tabla2;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JTabbedPane jTabbedPane1;
     private javax.swing.JTabbedPane jTabbedPane2;
-    private javax.swing.JTable jTable1;
-    private javax.swing.JTable jTable2;
     // End of variables declaration//GEN-END:variables
 }

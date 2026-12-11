@@ -4,6 +4,8 @@
  */
 package Vistas;
 
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author GF63
@@ -17,6 +19,10 @@ public class ControlesSelecion extends javax.swing.JFrame {
      */
     public ControlesSelecion() {
         initComponents();
+        jSpinner1.setModel(new javax.swing.SpinnerNumberModel(6, 6, 60, 1));
+        Bcliente.setSelected(true);
+    
+      
     }
 
     /**
@@ -35,14 +41,13 @@ public class ControlesSelecion extends javax.swing.JFrame {
         jCheckBox1 = new javax.swing.JCheckBox();
         jCheckBox2 = new javax.swing.JCheckBox();
         jCheckBox3 = new javax.swing.JCheckBox();
-        jComboBox1 = new javax.swing.JComboBox<>();
+        deposito = new javax.swing.JComboBox<>();
         jCheckBox4 = new javax.swing.JCheckBox();
         jSpinner1 = new javax.swing.JSpinner();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
-
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        jLabel3 = new javax.swing.JLabel();
 
         buttonGroup1.add(Bcliente);
         Bcliente.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
@@ -50,27 +55,35 @@ public class ControlesSelecion extends javax.swing.JFrame {
 
         buttonGroup1.add(Bterceraedad);
         Bterceraedad.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
-        Bterceraedad.setText("Tecera edad/Preferencia;");
+        Bterceraedad.setText("Tecera edad/Preferencial");
 
         buttonGroup1.add(Bvip);
         Bvip.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         Bvip.setText("VIP");
+        Bvip.addActionListener(this::BvipActionPerformed);
 
         jCheckBox1.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
-        jCheckBox1.setText("Comprovante impreso");
+        jCheckBox1.setText("Comprobante impreso");
 
         jCheckBox2.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
-        jCheckBox2.setText("Norificacion SMS");
+        jCheckBox2.setText("Notificación SMS");
         jCheckBox2.addActionListener(this::jCheckBox2ActionPerformed);
 
         jCheckBox3.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
-        jCheckBox3.setText("Moneda Extrangera");
+        jCheckBox3.setText("Moneda Extranjera");
         jCheckBox3.addActionListener(this::jCheckBox3ActionPerformed);
 
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Deposito", "Retiro" }));
+        deposito.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Depósito", "Retiro" }));
 
         jCheckBox4.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
-        jCheckBox4.setText("Targrta adicional");
+        jCheckBox4.setText("Tarjeta adicional");
+        jCheckBox4.addActionListener(this::jCheckBox4ActionPerformed);
+
+        jSpinner1.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                jSpinner1KeyPressed(evt);
+            }
+        });
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         jLabel1.setText("Tipo de Cliente");
@@ -79,7 +92,10 @@ public class ControlesSelecion extends javax.swing.JFrame {
         jLabel2.setText("Extras");
 
         jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        jLabel4.setText("Plazo Credito");
+        jLabel4.setText("Plazo Crédito");
+
+        jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        jLabel3.setText("Acción");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -87,63 +103,59 @@ public class ControlesSelecion extends javax.swing.JFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(59, 59, 59)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(Bterceraedad)
+                    .addComponent(jCheckBox4)
+                    .addComponent(Bvip, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 173, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jCheckBox1)
-                            .addComponent(jCheckBox3, javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                .addComponent(Bvip, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(Bterceraedad, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(Bcliente, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addComponent(jCheckBox2, javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
-                                .addGap(11, 11, 11)
-                                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 231, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addGap(181, 181, 181)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 173, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jCheckBox3)
                             .addGroup(layout.createSequentialGroup()
-                                .addGap(23, 23, 23)
-                                .addComponent(jSpinner1, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(jCheckBox4, javax.swing.GroupLayout.Alignment.TRAILING)
-                                .addComponent(jComboBox1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)))))
-                .addContainerGap(228, Short.MAX_VALUE))
+                                .addGap(10, 10, 10)
+                                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 231, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jCheckBox2)
+                            .addComponent(jCheckBox1)
+                            .addComponent(Bcliente, javax.swing.GroupLayout.PREFERRED_SIZE, 285, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(97, 97, 97)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(deposito, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jSpinner1, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 152, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addContainerGap(29, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(81, 81, 81)
-                .addComponent(jLabel2)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jCheckBox1)
-                    .addComponent(jCheckBox4))
-                .addGap(18, 18, 18)
-                .addComponent(jCheckBox2)
-                .addGap(10, 10, 10)
+                .addGap(23, 23, 23)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jCheckBox3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jComboBox1))
-                .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(jLabel1)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(Bcliente))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addComponent(jLabel4)
-                        .addGap(18, 18, 18)
-                        .addComponent(jSpinner1, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addComponent(jLabel1)
+                    .addComponent(jLabel3, javax.swing.GroupLayout.DEFAULT_SIZE, 44, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(Bcliente)
+                    .addComponent(deposito, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(Bterceraedad)
-                .addGap(18, 18, 18)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(Bvip)
-                .addContainerGap(118, Short.MAX_VALUE))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel2)
+                            .addComponent(jLabel4))
+                        .addGap(9, 9, 9)
+                        .addComponent(jCheckBox2)
+                        .addGap(18, 18, 18)
+                        .addComponent(jCheckBox3))
+                    .addComponent(jSpinner1, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addComponent(jCheckBox1)
+                .addGap(18, 18, 18)
+                .addComponent(jCheckBox4)
+                .addContainerGap(26, Short.MAX_VALUE))
         );
 
         pack();
@@ -156,6 +168,60 @@ public class ControlesSelecion extends javax.swing.JFrame {
     private void jCheckBox3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCheckBox3ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jCheckBox3ActionPerformed
+
+    private void jSpinner1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_jSpinner1KeyPressed
+ 
+    }//GEN-LAST:event_jSpinner1KeyPressed
+
+    private void BvipActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BvipActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_BvipActionPerformed
+
+    private void jCheckBox4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCheckBox4ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jCheckBox4ActionPerformed
+public String getSegmento() {
+        if (Bterceraedad.isSelected()) {
+            return "PREFERENCIAL";
+        }
+        if (Bvip.isSelected()) {
+            return "VIP";
+        }
+        return "REGULAR";
+    }
+
+    public boolean isComprobanteImpreso() {
+        return jCheckBox1.isSelected();
+    }
+
+    public boolean isNotificacionSms() {
+        return jCheckBox2.isSelected();
+    }
+
+    public boolean isMonedaExtranjera() {
+        return jCheckBox3.isSelected();
+    }
+
+    public boolean isTarjetaAdicional() {
+        return jCheckBox4.isSelected();
+    }
+
+    public String getTipoMovimiento() {
+        Object item = deposito.getSelectedItem();
+        return item != null ? item.toString() : "Deposito";
+    }
+
+    public int getPlazoMeses() {
+        try {
+            jSpinner1.commitEdit();
+        } catch (java.text.ParseException ex) {
+            throw new IllegalArgumentException("Ingrese un número válido en el plazo.");
+        }
+        int plazo = ((Number) jSpinner1.getValue()).intValue();
+        if (plazo < 6 || plazo > 60) {
+            throw new IllegalArgumentException("El plazo debe estar entre 6 y 60 meses.");
+        }
+        return plazo;}
 
     /**
      * @param args the command line arguments
@@ -187,13 +253,14 @@ public class ControlesSelecion extends javax.swing.JFrame {
     private javax.swing.JRadioButton Bterceraedad;
     private javax.swing.JRadioButton Bvip;
     private javax.swing.ButtonGroup buttonGroup1;
+    private javax.swing.JComboBox<String> deposito;
     private javax.swing.JCheckBox jCheckBox1;
     private javax.swing.JCheckBox jCheckBox2;
     private javax.swing.JCheckBox jCheckBox3;
     private javax.swing.JCheckBox jCheckBox4;
-    private javax.swing.JComboBox<String> jComboBox1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JSpinner jSpinner1;
     // End of variables declaration//GEN-END:variables
