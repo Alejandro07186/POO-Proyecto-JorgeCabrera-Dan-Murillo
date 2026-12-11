@@ -3,8 +3,8 @@
 Sistema de escritorio desarrollado en Java (Swing) aplicando Programación Orientada a Objetos para la gestión de colas de atención, prioridades de clientes y cálculo dinámico de comisiones en una sucursal bancaria.
 
 ## Integrantes
-- **Jorge Alejandro Cabrera Aguirre** (`20252001151`) — Arquitectura del modelo POO, lógica de negocio, cola de prioridades y control de versiones.
-- **Dan Murillo** — Diseño y desarrollo de interfaces gráficas (Java Swing).
+- **Jorge Alejandro Cabrera Aguirre** (`20252001151`) — Arquitectura del modelo POO, creación de los Paquetes: Modelo y Servicio, lógica de negocio, cola de prioridades y control de versiones.
+- **Dan Murillo** — Creación del Proyecto en NeatBeans, Paquete Vistas, Diseño y desarrollo de interfaces gráficas (Java Swing).
 
 ## Arquitectura del Proyecto
 - **`Modelo`**: Jerarquía de clases con herencia, abstracción y polimorfismo (`TicketAtencion`, `TicketCaja`, `TicketCreditos`, `TicketPlataforma`).
